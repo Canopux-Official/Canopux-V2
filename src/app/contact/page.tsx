@@ -4,7 +4,6 @@ import { SectionReveal } from "@/components/ui/SectionReveal";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
-import image from '../../../public/bg-image/contact.png'
 
 export const metadata = buildMetadata({
   title: "Contact Canopux, WhatsApp, Email & Office",
