@@ -5,7 +5,6 @@ export type Partner = {
   url: string;
 };
 
-/** Partner logos sourced from the live canopux.org marquee. */
 export const partners: Partner[] = [
   {
     name: "IEEE",

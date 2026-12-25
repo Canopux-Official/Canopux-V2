@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 type MediaBleedProps = {
-  /** Short label describing what photography/render should replace this */
   label: string;
   alt: string;
   className?: string;
@@ -11,10 +10,8 @@ type MediaBleedProps = {
   children?: ReactNode;
   aspect?: "screen" | "cinema" | "square" | "tall";
   tone?: "dark" | "mid";
-  /** Optional real image path under /public (e.g. /space-bg.png) */
   src?: string;
   priority?: boolean;
-  /** Hide the “Placeholder media” badge when a real asset is provided */
   showPlaceholderBadge?: boolean;
 };
 
@@ -22,7 +19,6 @@ const aspectClass = {
   screen: "min-h-[100svh]",
   cinema: "aspect-[16/9] min-h-0",
   square: "aspect-square min-h-[12rem] sm:min-h-[20rem]",
-  /** Shared height for Services, Work, Products, About, Blog heroes */
   tall: "min-h-[100svh]",
 } as const;
 
@@ -33,10 +29,6 @@ const overlayClass = {
   heavy: "bg-gradient-to-t from-black via-black/70 to-black/35",
 } as const;
 
-/**
- * Full-bleed media for photography / product renders / looping video.
- * Pass `src` for a real image; omit it for a placeholder plate.
- */
 export function MediaBleed({
   label,
   alt,
@@ -72,7 +64,6 @@ export function MediaBleed({
           />
         ) : (
           <>
-            {/* TODO: replace with real photography/render */}
             <div
               className={`absolute inset-0 ${
                 tone === "dark"

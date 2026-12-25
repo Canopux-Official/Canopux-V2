@@ -1,7 +1,10 @@
+import { HeroIndex } from "@/components/fx/HeroIndex";
+import { ScreenStack } from "@/components/fx/ScreenStack";
 import { Button } from "@/components/ui/Button";
 import { MediaBleed } from "@/components/ui/MediaBleed";
 import { BuildNextCta } from "@/components/ui/BuildNextCta";
 import { WorkScrollShowcase } from "@/components/work/WorkScrollShowcase";
+import { PartnersMarquee } from "@/components/home/PartnersMarquee";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { caseStudies } from "@/content/portfolio";
 import { buildMetadata } from "@/lib/metadata";
@@ -43,7 +46,7 @@ export default function PortfolioPage() {
           tone="dark"
           src='/bg-image/work comp.avif'
         >
-          <div className="container-page flex min-h-[100svh] flex-col justify-center pb-16 pt-28 sm:pb-20 sm:pt-28">
+          <div className="hero-stagger container-page flex min-h-[100svh] flex-col justify-center pb-16 pt-28 sm:pb-20 sm:pt-28 md:pb-32">
             <p className="eyebrow">Our work</p>
             <h1 className="mt-5 max-w-2xl">
               <span className="block font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.04em] text-canopux-white sm:text-5xl lg:text-6xl">
@@ -62,10 +65,16 @@ export default function PortfolioPage() {
               </Button>
             </div>
           </div>
+          <div className="absolute right-[4%] top-1/2 z-10 hidden w-[36rem] -translate-y-1/2 lg:block xl:right-[8%]">
+            <ScreenStack screens={caseStudies.slice(0, 3).map((study) => ({ src: study.image, alt: study.imageAlt }))} />
+          </div>
+          <HeroIndex items={[{ label: "Projects", value: `${caseStudies.length} live sites and platforms` }, { label: "Industries", value: `${new Set(caseStudies.map((study) => study.industry)).size} different fields` }, { label: "Browse", value: "Case studies", href: "#work-showcase" }, { label: "Next", value: "Start a project", href: siteConfig.whatsappUrl, external: true }]} />
         </MediaBleed>
       </section>
 
       <WorkScrollShowcase studies={caseStudies} />
+
+      <PartnersMarquee />
 
       <BuildNextCta
         primaryHref={siteConfig.whatsappUrl}

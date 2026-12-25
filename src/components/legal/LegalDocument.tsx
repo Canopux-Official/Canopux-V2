@@ -35,9 +35,10 @@ export function LegalDocument({
           overlay="heavy"
           tone="dark"
           showPlaceholderBadge={false}
+          src="/globe-bg.webp"
           className="!min-h-[42svh] sm:!min-h-[48svh]"
         >
-          <div className="container-page flex min-h-[42svh] flex-col justify-end pb-12 pt-28 sm:min-h-[48svh] sm:pb-16 sm:pt-32">
+          <div className="hero-stagger container-page flex min-h-[42svh] flex-col justify-end pb-12 pt-28 sm:min-h-[48svh] sm:pb-16 sm:pt-32">
             <p className="eyebrow mt-10">{eyebrow}</p>
             <h1 className="mt-4 max-w-3xl font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.04em] text-canopux-white sm:text-5xl">
               {title}
@@ -64,10 +65,26 @@ export function LegalDocument({
             </a>
           </p>
 
-          <div className="mt-12 space-y-12 sm:mt-16 sm:space-y-14">
+          <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+          <nav aria-label="Sections" className="hidden lg:block">
+            <ol className="sticky top-28 space-y-1 border-l border-canopux-black/10">
+              {sections.map((section, index) => (
+                <li key={section.title}>
+                  <a
+                    href={`#section-${index + 1}`}
+                    className="-ml-px flex gap-3 border-l border-transparent py-1.5 pl-4 text-body-sm text-canopux-black/55 transition-colors hover:border-canopux-signal hover:text-canopux-black"
+                  >
+                    <span className="font-mono text-[11px] text-canopux-black/35">{String(index + 1).padStart(2, "0")}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="space-y-12 sm:space-y-14">
             {sections.map((section, index) => (
               <SectionReveal key={section.title}>
-                <article>
+                <article id={`section-${index + 1}`} className="scroll-mt-28">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-canopux-black/45">
                     {String(index + 1).padStart(2, "0")}
                   </p>
@@ -101,6 +118,7 @@ export function LegalDocument({
                 </article>
               </SectionReveal>
             ))}
+          </div>
           </div>
 
           <p className="mt-16 border-t border-canopux-black/10 pt-8">

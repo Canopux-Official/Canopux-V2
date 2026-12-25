@@ -107,7 +107,6 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
     if (products.some((product) => product.slug === hash)) {
       open(hash, true);
     }
-    // intentionally once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -129,7 +128,6 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [isExpanded, close]);
 
-  // Paint origin frame, then animate to open
   useLayoutEffect(() => {
     if (phase !== "opening") return;
     const frame = window.requestAnimationFrame(() => {
@@ -189,60 +187,115 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
 
   return (
     <>
-      <div className="container-page pb-20 pt-12 sm:pb-28 sm:pt-16 lg:pt-[18vh]">
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          {products.map((product) => (
-            <SectionReveal key={product.slug} className="h-full">
+      <div className="container-page pb-12 pt-16 sm:pb-16 sm:pt-24">
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+          {products.map((product, index) => (
+            <SectionReveal key={product.slug} className="h-full" delay={index * 120}>
               <article
                 id={product.slug}
                 ref={(node) => {
                   if (node) cardRefs.current.set(product.slug, node);
                   else cardRefs.current.delete(product.slug);
                 }}
-                className="scroll-mt-32 flex h-full min-h-[17rem] flex-col justify-between rounded-2xl bg-[#171717] p-6 sm:min-h-[18.5rem] sm:p-8 lg:min-h-[20rem] lg:p-9 lg:scroll-mt-28"
+                className="group scroll-mt-32 flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#171717] transition duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_64px_rgba(0,0,0,0.55)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:scroll-mt-28"
               >
-                <div>
-                  <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-canopux-white sm:text-[1.65rem]">
-                    {product.title}
-                  </h2>
-                  <p className="mt-4 text-[15px] leading-relaxed text-canopux-silver">
-                    {product.summary}
-                  </p>
-                </div>
-
                 <button
                   type="button"
                   onClick={() => open(product.slug)}
-                  className="mt-8 inline-flex min-h-11 w-fit items-center gap-1.5 text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+                  className="relative block aspect-[16/10] w-full overflow-hidden text-left"
+                  aria-label={`Learn more about ${product.title}`}
                 >
-                  Learn More
-                  <span aria-hidden>→</span>
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/10 to-transparent" />
+                  <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-canopux-white backdrop-blur-md sm:left-6 sm:top-6">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none" aria-hidden />
+                    Live
+                  </span>
                 </button>
+
+                <div className="flex flex-1 flex-col p-6 pt-2 sm:p-8 sm:pt-3">
+                  <div className="flex items-center gap-3">
+                    {product.logo ? (
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/10 ${product.logoBg ? "p-2" : ""}`}
+                        style={product.logoBg ? { backgroundColor: product.logoBg } : undefined}
+                      >
+                        <Image
+                          src={product.logo}
+                          alt=""
+                          width={44}
+                          height={44}
+                          className={product.logoBg ? "h-6 w-auto" : "h-full w-full object-cover"}
+                        />
+                      </span>
+                    ) : (
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] font-display text-base font-semibold text-canopux-white ring-1 ring-white/10" aria-hidden>
+                        {product.title.slice(0, 2)}
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-canopux-white sm:text-[1.65rem]">
+                        {product.title}
+                      </h2>
+                      <p className="truncate text-[13px] text-canopux-silver">{product.tagline}</p>
+                    </div>
+                  </div>
+                  <p className="mt-5 text-[15px] leading-relaxed text-canopux-silver">
+                    {product.summary}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+                    <button
+                      type="button"
+                      onClick={() => open(product.slug)}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+                    >
+                      Learn more
+                      <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                    </button>
+                    {product.liveUrl ? (
+                      <a
+                        href={product.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-canopux-white px-4 text-[14px] font-semibold text-canopux-black transition-opacity hover:opacity-90"
+                      >
+                        {product.liveLabel ?? "View live product"}
+                        <span aria-hidden>↗</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
               </article>
             </SectionReveal>
           ))}
-
-          <SectionReveal className="h-full">
-            <article className="flex h-full min-h-[17rem] flex-col justify-between rounded-2xl border border-dashed border-canopux-line bg-transparent p-7 sm:min-h-[18.5rem] sm:p-8 lg:min-h-[20rem] lg:p-9">
-              <div>
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-canopux-white sm:text-[1.65rem]">
-                  Explore our work
-                </h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-canopux-silver">
-                  See how these systems ship in real institutes, retail, and
-                  operations projects.
-                </p>
-              </div>
-              <Link
-                href="/portfolio"
-                className="mt-8 inline-flex w-fit items-center gap-1.5 text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
-              >
-                View all case studies
-                <span aria-hidden>→</span>
-              </Link>
-            </article>
-          </SectionReveal>
         </div>
+
+        <SectionReveal delay={200}>
+          <div className="mt-6 flex flex-col gap-5 rounded-2xl border border-dashed border-canopux-line p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <h2 className="font-display text-xl font-semibold tracking-[-0.03em] text-canopux-white sm:text-2xl">
+                Explore our work
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-canopux-silver">
+                See how these systems ship in real institutes, retail, and operations projects.
+              </p>
+            </div>
+            <Link
+              href="/portfolio"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+            >
+              View all case studies
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </SectionReveal>
       </div>
 
       {isExpanded && active && (
@@ -356,7 +409,7 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center rounded-lg bg-canopux-white px-5 py-2.5 font-sans text-sm font-semibold text-canopux-black transition-opacity hover:opacity-90"
                     >
-                      View live product
+                      {active.liveLabel ?? "View live product"}
                       <span aria-hidden className="ml-2">
                         →
                       </span>

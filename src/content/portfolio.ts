@@ -13,19 +13,15 @@ export type CaseStudy = {
   imageAlt: string;
 };
 
-/**
- * Selected work, client sites and platforms.
- * Live details sourced from canopux.org and each public site.
- */
 export const caseStudies: CaseStudy[] = [
   {
     slug: "jj-institute",
     title: "JJ Institute of Science",
     tagline: "In the pursuit of excellence",
     summary:
-      "JJ Institute of Science runs on Canopux’s Student Management System, a full education platform for admissions, sessions, student records, and day-to-day institute operations under their “In the Pursuit of Excellence” brand.",
+      "JJ Institute of Science runs on Canopux’s student management platform, the technology behind Vidyorbit, for admissions, sessions, student records, and day-to-day institute operations under their “In the Pursuit of Excellence” brand.",
     industry: "Education & Management",
-    services: ["Student Management System", "Web & Mobile Development"],
+    services: ["Student Management (Vidyorbit)", "Web & Mobile Development"],
     stack: [
       "React",
       "Vite",
@@ -38,9 +34,8 @@ export const caseStudies: CaseStudy[] = [
       "The institute operates student and admin workflows on a live SMS deployment instead of fragmented tools.",
     status: "Live",
     liveUrl: "https://www.jjinstitute.in/",
-    image:
-      "https://images.unsplash.com/photo-1696395050055-eb7a315bb1cb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZWR1Y2F0aW9ufGVufDB8fDB8fHww",
-    imageAlt: "Students collaborating on campus with laptops",
+    image: "/work/jj-institute.jpg",
+    imageAlt: "JJ Institute of Science website home page, built by Canopux",
   },
   {
     slug: "priyaanshii-tasteworks",
@@ -55,9 +50,8 @@ export const caseStudies: CaseStudy[] = [
       "A single site that presents three houses clearly and converts visitors into event enquiries and brand discovery.",
     status: "Live",
     liveUrl: "https://www.priyaanshiitasteworks.in/",
-    image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Elegant hospitality table setting for a celebration",
+    image: "/work/priyaanshii-tasteworks.jpg",
+    imageAlt: "Priyaanshii Tasteworks website home page, built by Canopux",
   },
   {
     slug: "indocrypt-2025",
@@ -72,9 +66,8 @@ export const caseStudies: CaseStudy[] = [
       "A polished public hub for speakers, attendees, and sponsors around India’s flagship crypto conference.",
     status: "Live",
     liveUrl: "https://www.indocrypt2025.in/",
-    image:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Conference audience in a modern auditorium",
+    image: "/work/indocrypt-2025.jpg",
+    imageAlt: "IndoCrypt 2025 conference website home page, built by Canopux",
   },
   {
     slug: "sri-jagannath-traders",
@@ -89,9 +82,8 @@ export const caseStudies: CaseStudy[] = [
       "Contractors can browse stock categories and request quotes without relying only on phone or word of mouth.",
     status: "Live",
     liveUrl: "https://www.srijagannathtraders.in/",
-    image:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Industrial steel materials in a distribution warehouse",
+    image: "/work/sri-jagannath-traders.jpg",
+    imageAlt: "Sri Jagannath Traders website home page, built by Canopux",
   },
   {
     slug: "kkr-mahila-hs-school",
@@ -106,9 +98,8 @@ export const caseStudies: CaseStudy[] = [
       "Families and students find admissions paths, campus life, and institutional identity in one clear public presence.",
     status: "Live",
     liveUrl: "https://www.kkrmahilahsschool.in/",
-    image:
-      "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "School campus building and courtyard",
+    image: "/work/kkr-mahila-hs-school.jpg",
+    imageAlt: "KKR Mahila Higher Secondary School website home page, built by Canopux",
   },
   {
     slug: "ai-ats-resume-screening",
@@ -123,9 +114,8 @@ export const caseStudies: CaseStudy[] = [
       "Recruiters get ranked candidates faster; job seekers get ATS feedback and smarter job matches.",
     status: "Live",
     liveUrl: "https://ats-orpin.vercel.app/",
-    image:
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Team reviewing hiring analytics on a laptop",
+    image: "/work/ai-ats-resume-screening.jpg",
+    imageAlt: "AI ATS resume screening app home page, built by Canopux",
   },
   {
     slug: "math-superhighway",
@@ -140,9 +130,8 @@ export const caseStudies: CaseStudy[] = [
       "Prospective students can explore programs and enrol through a modern, confidence-building site.",
     status: "Live",
     liveUrl: "https://www.mathsuperhighway.com/",
-    image:
-      "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Mathematics equations and learning materials",
+    image: "/work/math-superhighway.jpg",
+    imageAlt: "Math SuperHighway website home page, built by Canopux",
   },
   {
     slug: "new-darshan-jewellery",
@@ -157,18 +146,17 @@ export const caseStudies: CaseStudy[] = [
       "A refined digital storefront that presents collections and invites customers into the boutique experience.",
     status: "Live",
     liveUrl: "https://www.newdarshanjewellery.com/",
-    image:
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Gold jewellery displayed for a celebration",
+    image: "/work/new-darshan-jewellery.jpg",
+    imageAlt: "New Darshan Jewellery website home page, built by Canopux",
   },
 ];
 
 export const featuredProduct = {
-  title: "Student Management System",
+  title: "Vidyorbit",
   summary:
-    "A live full-stack platform for coaching institutes, onboarding, tracking, roles, OTP signup, and PWA delivery included.",
+    "Student management software for coaching institutes: attendance, marks, fees, notices, study material and a student portal, under the institute's own brand.",
   stack: ["React", "TypeScript", "Node.js", "MongoDB"],
-  href: "/products#student-management-system",
+  href: "/products#vidyorbit",
   image:
     "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1920&q=80",
 } as const;

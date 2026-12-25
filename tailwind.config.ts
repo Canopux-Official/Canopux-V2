@@ -40,10 +40,42 @@ const config: Config = {
           "0%": { transform: "scale(1)" },
           "100%": { transform: "scale(1.08)" },
         },
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "orbit-spin": {
+          "0%": { transform: "rotateZ(0deg)" },
+          "100%": { transform: "rotateZ(360deg)" },
+        },
+        "planet-spin": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+        "scroll-cue": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(200%)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "200% 0" },
+          "100%": { backgroundPosition: "-200% 0" },
+        },
       },
       animation: {
         "fade-rise": "fade-rise 0.9s ease-out both",
         "ken-burns": "ken-burns 28s ease-out forwards",
+        marquee: "marquee 40s linear infinite",
+        "marquee-slow": "marquee 60s linear infinite",
+        "orbit-spin": "orbit-spin 36s linear infinite",
+        "orbit-spin-slow": "orbit-spin 60s linear infinite",
+        float: "float 6s ease-in-out infinite",
+        "planet-spin": "planet-spin 48s linear infinite",
+        "scroll-cue": "scroll-cue 2.2s cubic-bezier(0.65,0,0.35,1) infinite",
+        shimmer: "shimmer 6s linear infinite",
       },
     },
   },

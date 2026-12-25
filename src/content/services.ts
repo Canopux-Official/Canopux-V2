@@ -12,7 +12,6 @@ export type ServiceCategory = {
   imageAlt: string;
 };
 
-/** Service catalog positioned for small-business buyers. */
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "branding-digital-design",
@@ -167,7 +166,6 @@ export const serviceCategories: ServiceCategory[] = [
   },
 ];
 
-/** Flattened list kept for JSON-LD Service schema. */
 export const services = serviceCategories.flatMap((category) =>
   category.items.map((item) => ({
     id: `${category.id}-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,

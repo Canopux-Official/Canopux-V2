@@ -144,8 +144,15 @@ export function PartnersMarquee() {
       }
     >
       <div className="container-page relative z-[3] mb-10 sm:mb-12">
-        <p className="eyebrow font-semibold text-canopux-black/50">Our Partners</p>
-        <h2 className="sr-only">Technology Partners and Clients of Canopux</h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow font-semibold text-canopux-black/50">Our partners</p>
+            <h2 className="mt-3 max-w-xl font-display text-2xl font-semibold tracking-[-0.03em] text-canopux-black sm:text-3xl">
+              Institutes, brands and conferences that trust us with their work.
+            </h2>
+          </div>
+          <p className="hidden text-body-sm text-canopux-black/50 md:block">Hover a logo to see it in colour.</p>
+        </div>
       </div>
 
       <div
@@ -184,14 +191,14 @@ export function PartnersMarquee() {
                   alt={partner.alt}
                   loading="lazy"
                   draggable={false}
-                  className="pointer-events-none block h-14 w-auto max-w-[120px] select-none object-contain sm:h-[100px] sm:max-w-[220px]"
+                  className="pointer-events-none block h-14 w-auto max-w-[120px] select-none object-contain transition duration-500 md:opacity-60 md:grayscale md:group-hover:opacity-100 md:group-hover:grayscale-0 sm:h-[90px] sm:max-w-[200px]"
                 />
               );
 
               return (
                 <figure
                   key={`${partner.name}-${index}`}
-                  className="mx-1.5 flex shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-canopux-black/[0.08] bg-canopux-white px-5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-canopux-black/15 sm:mx-2.5 sm:rounded-[20px] sm:px-14 sm:py-6"
+                  className="group mx-1.5 flex shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-canopux-black/[0.08] bg-[#fafaf9] px-5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-canopux-black/20 hover:bg-white hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.25)] sm:mx-2.5 sm:rounded-[20px] sm:px-14 sm:py-6"
                   aria-hidden={index >= partners.length}
                 >
                   {partner.url ? (

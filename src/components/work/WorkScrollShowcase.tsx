@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CaseStudy } from "@/content/portfolio";
 import { siteConfig } from "@/lib/site";
@@ -21,6 +22,9 @@ function MobileWorkCard({
 }) {
   return (
     <div className={reduceMotion ? undefined : "animate-fade-rise"}>
+      <div className="relative mb-5 hidden aspect-[16/7] overflow-hidden rounded-xl border border-white/10 md:block">
+        <Image src={study.image} alt={study.imageAlt} fill sizes="576px" className="object-cover object-top" />
+      </div>
       <div className="flex items-start justify-between gap-2 sm:gap-4">
         <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-canopux-silver sm:text-[11px] sm:tracking-[0.18em]">
           {String(index + 1).padStart(2, "0")} /{" "}
@@ -88,7 +92,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
     activeIndexRef.current = activeIndex;
   }, [activeIndex]);
 
-  // Desktop: intersection observer
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
     const ratios = new Map<number, number>();
@@ -142,7 +145,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
     };
   }, [studies.length]);
 
-  // Mobile / tablet: one gesture → one project
   useEffect(() => {
     const desktopMedia = window.matchMedia("(min-width: 1024px)");
     let animating = false;
@@ -277,7 +279,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
       const idx = activeIndexRef.current;
       const last = panelCount() - 1;
 
-      // Block free-scroll inside the gallery so one swipe = one step
       if ((dy > 0 && idx < last) || (dy < 0 && idx > 0)) {
         event.preventDefault();
       }
@@ -291,7 +292,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
       const dy = touchStartY - event.changedTouches[0].clientY;
       const dx = touchStartX - event.changedTouches[0].clientX;
       if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx)) {
-        // Small move: settle back on current project
         scrollToIndex(activeIndexRef.current);
         return;
       }
@@ -308,7 +308,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
         return;
       }
 
-      // At ends: allow leaving the section on the next native scroll
       scrollToIndex(idx);
     };
 
@@ -354,7 +353,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
       className="bg-canopux-black [overflow-anchor:none]"
       aria-label="Case studies"
     >
-      {/* Desktop: compact left titles + fixed description card */}
       <div className="hidden lg:grid lg:grid-cols-2 lg:gap-x-10 xl:gap-x-16">
         <div className="py-[14vh] xl:py-[18vh]">
           {studies.map((study, index) => {
@@ -396,7 +394,7 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
 
         <div className="relative">
           <div className="sticky top-0 flex h-[100svh] items-center px-8 xl:px-12">
-            <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#141414] p-7 shadow-[0_24px_64px_rgba(0,0,0,0.45)] xl:p-10">
+            <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#141414] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.45)] xl:p-8">
               <div className="mb-6 flex gap-2 xl:mb-7" aria-hidden>
                 {studies.map((study, index) => (
                   <span
@@ -414,16 +412,25 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
                 key={active.slug}
                 className={reduceMotion ? undefined : "animate-fade-rise"}
               >
+                <div className="group relative mb-6 aspect-[16/8] overflow-hidden rounded-xl border border-white/10">
+                  <Image
+                    src={active.image}
+                    alt={active.imageAlt}
+                    fill
+                    sizes="512px"
+                    className="object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                  />
+                </div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-canopux-silver">
                   {active.industry}
                   <span className="mx-2 text-canopux-line">·</span>
                   <span className="text-canopux-signal">{active.status}</span>
                 </p>
-                <p className="mt-5 text-body leading-relaxed text-canopux-silver">
+                <p className="mt-4 text-body leading-relaxed text-canopux-silver">
                   {active.summary}
                 </p>
 
-                <ul className="mt-7 flex flex-wrap gap-x-4 gap-y-2">
+                <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
                   {active.services.map((service) => (
                     <li
                       key={service}
@@ -460,7 +467,6 @@ export function WorkScrollShowcase({ studies }: WorkScrollShowcaseProps) {
         </div>
       </div>
 
-      {/* Mobile / tablet: one sticky card; one gesture advances one work */}
       <div className="relative [overflow-anchor:none] lg:hidden">
         <div ref={mobileTrackRef} className="relative" aria-hidden>
           {studies.map((study, index) => (

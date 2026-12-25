@@ -12,7 +12,6 @@ export function Logo({
   className = "",
   priority = false,
 }: LogoProps) {
-  // Nav and footer use dark surfaces, white wordmark from /public/icons/CANOPUX.png
   const src =
     variant === "dark" ? "/icons/CANOPUX.png" : "/brand/Canopux_black.png";
 
