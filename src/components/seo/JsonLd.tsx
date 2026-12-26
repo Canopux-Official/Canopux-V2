@@ -75,7 +75,6 @@ export function organizationJsonLd() {
       siteConfig.social.linkedin,
       siteConfig.social.twitter,
       siteConfig.social.github,
-      siteConfig.social.instagram,
     ],
     knowsAbout: [
       "Web development",
@@ -151,7 +150,6 @@ export function localBusinessJsonLd() {
       siteConfig.social.linkedin,
       siteConfig.social.twitter,
       siteConfig.social.github,
-      siteConfig.social.instagram,
     ],
     parentOrganization: { "@id": orgId },
   };

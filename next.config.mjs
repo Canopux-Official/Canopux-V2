@@ -1,11 +1,6 @@
-const staticCache = "public, max-age=2592000, stale-while-revalidate=604800";
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
-  compress: true,
-  poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",
@@ -14,19 +9,13 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "**",
+        hostname: "**", // Allows any HTTPS domain
         pathname: "/**",
       },
     ],
   },
   async headers() {
     return [
-      ...["/work/:path*", "/products/:path*", "/partners/:path*", "/icons/:path*", "/brand/:path*", "/bg-image/:path*", "/globe-bg.webp", "/og-default.png"].map(
-        (source) => ({
-          source,
-          headers: [{ key: "Cache-Control", value: staticCache }],
-        }),
-      ),
       {
         source: "/(.*)",
         headers: [

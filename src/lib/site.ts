@@ -36,7 +36,6 @@ export const siteConfig = {
     twitter: "https://twitter.com/canopux",
     twitterHandle: "@canopux",
     github: "https://github.com/Canopux-Official",
-    instagram: "https://www.instagram.com/canopux_team/",
   },
   expertise: [
     { area: "Full Stack", count: "5 Devs" },
@@ -47,7 +46,6 @@ export const siteConfig = {
   ] as const,
   stack: ["React", "Next.js", "NestJS", "Python", "AWS"] as const,
   nav: [
-    { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
     { href: "/products", label: "Products" },
     { href: "/portfolio", label: "Work" },
@@ -59,6 +57,7 @@ export const siteConfig = {
 
 export type NavItem = (typeof siteConfig.nav)[number];
 
+/** Home hero value pillars, free Unsplash photos (Unsplash License). */
 export const pillars = [
   {
     id: "digital-presence",
@@ -66,6 +65,7 @@ export const pillars = [
     summary:
       "Striking landing pages, e-commerce stores, and cohesive brand design that help small businesses look established from day one.",
     href: "/services#branding-digital-design",
+    // Visual: A striking, minimalist glowing globe/network interface over a deep black background, capturing global presence.
     image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Minimalist, sleek dark-themed digital interface layout on a premium display",
   },
@@ -75,6 +75,7 @@ export const pillars = [
     summary:
       "High-performance full-stack applications with robust admin portals and secure access for teams and customers.",
     href: "/services#web-mobile-development",
+    // Visual: Clean, high-contrast code/interface glowing on a sleek bezel-less screen, reminiscent of SpaceX console hardware.
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Futuristic lines of clean code glowing on a high-performance monitor",
@@ -85,6 +86,7 @@ export const pillars = [
     summary:
       "Integrated SEO, GA4 analytics, and automated lead generation so marketing spend turns into measurable pipeline.",
     href: "/services#marketing-analytics-growth",
+    // Visual: Elegant, glowing server stacks or telemetry data data streams in a clean, dark tech hub.
     image:
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "High-tech server room telemetry representing data-driven scale and growth pipelines",
@@ -95,6 +97,7 @@ export const pillars = [
     summary:
       "Next-generation AI models, intelligent notifications, and seamless API integrations that streamline operations.",
     href: "/services#artificial-intelligence",
+    // Visual: A stunning, Starlink-esque view of a bright satellite constellation/orbital network pattern firing data across the dark.
     image:
       "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Sleek orbital data network visualization representing next-gen AI automation",

@@ -26,6 +26,7 @@ function IconShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Filled brand-style marks kept monochrome for the dark grid. */
 function BrandIcon({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={iconClass} aria-hidden>

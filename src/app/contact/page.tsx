@@ -1,10 +1,6 @@
-import { HeroIndex } from "@/components/fx/HeroIndex";
-import { Envelope3D } from "@/components/fx/Envelope3D";
 import { Button } from "@/components/ui/Button";
 import { MediaBleed } from "@/components/ui/MediaBleed";
 import { SectionReveal } from "@/components/ui/SectionReveal";
-import { Faq } from "@/components/fx/Faq";
-import { Spotlight } from "@/components/fx/Spotlight";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -89,7 +85,7 @@ export default function ContactPage() {
           tone="dark"
           src="/bg-image/contact-comp.avif"
         >
-          <div className="hero-stagger container-page flex min-h-[100svh] flex-col justify-center pb-16 pt-28 sm:pb-20 sm:pt-28 md:pb-32">
+          <div className="container-page flex min-h-[100svh] flex-col justify-center pb-16 pt-28 sm:pb-20 sm:pt-28">
             <p className="eyebrow">Contact</p>
             <h1 className="mt-5 max-w-2xl">
               <span className="block font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.04em] text-canopux-white sm:text-5xl lg:text-6xl">
@@ -119,14 +115,10 @@ export default function ContactPage() {
               </Button>
             </div>
           </div>
-          <div className="pointer-events-none absolute right-[4%] top-[46%] hidden -translate-y-1/2 lg:block xl:right-[8%]">
-            <Envelope3D className="text-[15px] xl:text-[17px]" />
-          </div>
-          <HeroIndex items={[{ label: "WhatsApp", value: siteConfig.phone, href: siteConfig.whatsappUrl, external: true }, { label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}`, external: true }, { label: "Office", value: siteConfig.address.addressLocality }, { label: "Replies", value: "Under 30 minutes" }]} />
         </MediaBleed>
       </section>
 
-      <section className="bg-canopux-black pb-20 pt-12 sm:pb-28 sm:pt-16 lg:pt-24">
+      <section className="bg-canopux-black pb-20 pt-12 sm:pb-28 sm:pt-16 lg:pt-[18vh]">
         <div className="container-page">
           <SectionReveal>
             <p className="eyebrow">Reach us</p>
@@ -141,17 +133,16 @@ export default function ContactPage() {
           </SectionReveal>
 
           <div className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-            {channels.map((channel, index) => (
-              <SectionReveal key={channel.title} delay={index * 100}>
-                <Spotlight className="rounded-2xl" tone={channel.primary ? "light" : "dark"}>
+            {channels.map((channel) => (
+              <SectionReveal key={channel.title}>
                 <a
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
                   rel={channel.external ? "noopener noreferrer" : undefined}
-                  className={`group flex h-full min-h-[16rem] flex-col justify-between rounded-2xl p-6 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:p-7 ${
+                  className={`group flex h-full min-h-[16rem] flex-col justify-between rounded-2xl p-6 transition-colors sm:p-7 ${
                     channel.primary
-                      ? "bg-canopux-white text-canopux-black shadow-[0_20px_60px_-20px_rgba(59,130,246,0.5)] hover:bg-canopux-white/95"
-                      : "border border-white/[0.06] bg-[#111113] text-canopux-white hover:bg-[#151517]"
+                      ? "bg-canopux-white text-canopux-black hover:bg-canopux-white/95"
+                      : "bg-[#171717] text-canopux-white hover:bg-[#1c1c1c]"
                   }`}
                 >
                   <div>
@@ -191,10 +182,9 @@ export default function ContactPage() {
                     }`}
                   >
                     {channel.cta}
-                    <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    <span aria-hidden>→</span>
                   </span>
                 </a>
-                </Spotlight>
               </SectionReveal>
             ))}
           </div>
@@ -231,48 +221,40 @@ export default function ContactPage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-canopux-silver">
                   Social
                 </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {[
-                    { label: "LinkedIn", href: siteConfig.social.linkedin },
-                    { label: "Instagram", href: siteConfig.social.instagram },
-                    { label: "X / Twitter", href: siteConfig.social.twitter },
-                    { label: "GitHub", href: siteConfig.social.github },
-                  ].map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-[14px] text-canopux-white/85 transition-colors hover:border-white/40 hover:bg-white/[0.06] hover:text-canopux-white"
-                      >
-                        {item.label}
-                        <span aria-hidden className="text-canopux-silver transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-                      </a>
-                    </li>
-                  ))}
+                <ul className="mt-5 space-y-3">
+                  <li>
+                    <a
+                      href={siteConfig.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={siteConfig.social.twitter}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+                    >
+                      X / Twitter
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={siteConfig.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[15px] text-canopux-silver transition-colors hover:text-canopux-white"
+                    >
+                      GitHub
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>
-          </SectionReveal>
-        </div>
-      </section>
-
-      <section className="border-t border-canopux-line bg-canopux-black">
-        <div className="container-page grid gap-10 pt-20 pb-24 sm:pt-28 sm:pb-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionReveal>
-            <div className="lg:sticky lg:top-28">
-              <p className="eyebrow">Questions</p>
-              <h2 className="section-title mt-3 sm:mt-4">
-                <span className="block">Before you</span>
-                <span className="block">reach out.</span>
-              </h2>
-              <p className="section-lead">
-                Quick answers to what most people ask us first.
-              </p>
-            </div>
-          </SectionReveal>
-          <SectionReveal delay={120}>
-            <Faq tone="dark" />
           </SectionReveal>
         </div>
       </section>

@@ -5,10 +5,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type SectionRevealProps = {
   children: ReactNode;
   className?: string;
-  delay?: number;
 };
 
-export function SectionReveal({ children, className = "", delay = 0 }: SectionRevealProps) {
+export function SectionReveal({ children, className = "" }: SectionRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -50,10 +49,10 @@ export function SectionReveal({ children, className = "", delay = 0 }: SectionRe
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible || reduceMotion ? "none" : "translateY(24px)",
+        transform: visible || reduceMotion ? "none" : "translateY(12px)",
         transition: reduceMotion
           ? undefined
-          : `opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
+          : "opacity 0.7s ease, transform 0.7s ease",
       }}
     >
       {children}

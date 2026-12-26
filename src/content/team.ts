@@ -83,9 +83,9 @@ export const milestones: Milestone[] = [
   },
   {
     date: "2025",
-    title: "Vidyorbit",
+    title: "Student Management System",
     summary:
-      "Developed and launched Vidyorbit, student management software for coaching institutes, as a ready-to-deploy education platform.",
+      "Developed and launched SMS as a ready-to-deploy education platform for institutes.",
   },
   {
     date: "2026",

@@ -3,6 +3,7 @@ export type Product = {
   title: string;
   tagline: string;
   summary: string;
+  /** Longer copy shown in the expanded detail view */
   detail: string;
   audience: string;
   features: string[];
@@ -10,44 +11,52 @@ export type Product = {
   uniqueness?: string;
   stack?: string[];
   liveUrl?: string;
-  liveLabel?: string;
-  logo?: string;
-  logoBg?: string;
   image: string;
   imageAlt: string;
 };
 
+/**
+ * Ready-to-deploy products, SMS & Auto Check details imported from canopux.org.
+ */
 export const products: Product[] = [
   {
-    slug: "vidyorbit",
-    title: "Vidyorbit",
-    tagline: "Run your coaching institute from one register",
+    slug: "student-management-system",
+    title: "Student Management System",
+    tagline: "In the pursuit of excellence",
     summary:
-      "Student management software for coaching institutes: attendance, marks, fees, notices and study material in one place, with a student portal.",
+      "A comprehensive educational management system enhancing student and admin experiences, live at sms.canopux.org.",
     detail:
-      "Vidyorbit gives every coaching institute its own branded space: its name, logo and colour, its own web address and public website, and separate logins for admins and students. Admins run attendance, tests, fees and notices from a phone or a computer, and every student sees their own records.",
-    audience: "Education · Coaching institutes, classes 9 to 12",
+      "Student Management System is designed to streamline educational administration while giving students easy access to learning materials and personal academic records. Super admins control features, admins manage students and sessions, and students track performance in a secure progressive web application.",
+    audience: "Education & Management · Coaching institutes",
     features: [
-      "Your institute's name, logo, colour and its own web address",
-      "A public website with courses, faculty and results, edited by the institute",
-      "Add students one by one or import them from an Excel sheet",
-      "Class-wise attendance, with each student's monthly view",
-      "Tests, marks, automatic ranks and PDF report cards",
-      "Fee structures with instalments, receipts and a dues list",
-      "Study material folders and a notice board",
-      "More admins with chosen permissions and email login codes",
+      "Dynamic landing content driven by super admin inputs",
+      "Full access control, grant admin-specific feature access",
+      "OTP-based registration for secure student signup",
+      "Session, attendance, and notice management",
+      "Cloudinary image storage and Google Drive class materials",
+      "Progressive Web App experience across devices",
     ],
     uniqueness:
-      "Every plan includes every feature; plans differ only by the number of active students. Institutes can try it free for 7 days.",
+      "A full-fledged education management platform that combines dynamic content rendering, session management, secure OTP-based signups, and PWA capabilities, with Drive and Cloudinary integrated for day-to-day teaching workflows.",
     outcome:
-      "Institutes run attendance, results, fees and communication from one connected system instead of registers and spreadsheets.",
-    stack: ["React", "TypeScript", "Material UI", "Node.js", "Express", "MongoDB"],
-    liveUrl: "https://vidyorbit.canopux.org/",
-    liveLabel: "Visit Vidyorbit",
-    logo: "/products/vidyorbit-mark.svg",
-    logoBg: "#14493c",
-    image: "/work/vidyorbit.jpg",
-    imageAlt: "Vidyorbit attendance register and a student's attendance view",
+      "Institutes run onboarding, tracking, and communication from one connected system instead of fragmented tools.",
+    stack: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Material UI",
+      "Framer Motion",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "OAuth",
+      "Cloudinary",
+      "Google Drive",
+    ],
+    liveUrl: "https://sms.canopux.org/",
+    image:
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Students collaborating with laptops in a study space",
   },
   {
     slug: "auto-check",
@@ -71,11 +80,9 @@ export const products: Product[] = [
       "Buyers get clearer risk signals before committing to a purchase.",
     stack: ["React", "Vite", "TypeScript", "Supabase"],
     liveUrl: "https://auto-check-theta.vercel.app/",
-    liveLabel: "Try Auto Check",
-    logo: "/products/auto-check-mark.png",
     image:
-      "/products/auto-check-preview.jpg",
-    imageAlt: "Auto Check home page with a vehicle number search",
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Modern car exterior representing vehicle verification",
   },
 ];
 
