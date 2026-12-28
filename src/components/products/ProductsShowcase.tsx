@@ -250,9 +250,8 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
           <button
             type="button"
             aria-label="Close product details"
-            className={`absolute inset-0 bg-black/70 backdrop-blur-[2px] transition-opacity duration-300 ${
-              phase === "open" ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 bg-black/70 backdrop-blur-[2px] transition-opacity duration-300 ${phase === "open" ? "opacity-100" : "opacity-0"
+              }`}
             onClick={close}
           />
 
@@ -289,11 +288,10 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
               </div>
 
               <div
-                className={`flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8 ${
-                  phase === "open"
-                    ? "opacity-100 transition-opacity duration-300 delay-100"
-                    : "opacity-0"
-                }`}
+                className={`flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8 ${phase === "open"
+                  ? "opacity-100 transition-opacity duration-300 delay-100"
+                  : "opacity-0"
+                  }`}
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-canopux-silver">
                   {active.audience}
@@ -349,6 +347,14 @@ export function ProductsShowcase({ products }: ProductsShowcaseProps) {
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3 pb-2">
+                  {active.slug === "vidyorbit" ? (
+                    <Link
+                      href="/products/vidyorbit"
+                      className="inline-flex items-center justify-center rounded-lg border border-white/70 px-5 py-2.5 font-sans text-sm font-semibold"
+                    >
+                      Full details, videos & pricing
+                    </Link>
+                  ) : null}
                   {active.liveUrl ? (
                     <a
                       href={active.liveUrl}

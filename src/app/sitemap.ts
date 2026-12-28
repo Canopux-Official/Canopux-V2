@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${siteConfig.url}/products/vidyorbit`,
+      lastModified: SITE_LAUNCH,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.url}/products`,
       lastModified: SITE_LAUNCH,
       changeFrequency: "monthly",

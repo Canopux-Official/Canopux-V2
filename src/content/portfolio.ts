@@ -164,11 +164,11 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const featuredProduct = {
-  title: "Student Management System",
+  title: "Vidyorbit",
   summary:
     "A live full-stack platform for coaching institutes, onboarding, tracking, roles, OTP signup, and PWA delivery included.",
   stack: ["React", "TypeScript", "Node.js", "MongoDB"],
-  href: "/products#student-management-system",
+  href: "/products/vidyorbit",
   image:
     "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1920&q=80",
 } as const;

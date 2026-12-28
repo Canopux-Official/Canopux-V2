@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
     "JJ Institute",
     "Priyaanshii Tasteworks",
     "IndoCrypt 2025",
-    "Student Management System",
+    "Vidyorbit",
     "AI ATS",
     "web development portfolio India",
   ],

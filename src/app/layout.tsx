@@ -2,6 +2,7 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { LaunchNotice } from "@/components/layout/LaunchNotice";
 import {
   JsonLd,
   localBusinessJsonLd,
@@ -141,6 +142,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <LaunchNotice />
       </body>
     </html>
   );

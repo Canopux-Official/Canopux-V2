@@ -20,40 +20,25 @@ export type Product = {
  */
 export const products: Product[] = [
   {
-    slug: "student-management-system",
-    title: "Student Management System",
-    tagline: "In the pursuit of excellence",
+    slug: "vidyorbit",
+    title: "Vidyorbit",
+    tagline: "Run your coaching institute from one register.",
     summary:
-      "A comprehensive educational management system enhancing student and admin experiences, live at sms.canopux.org.",
+      "Student management software for coaching institutes: attendance, marks, fees, notices, and study material in one place.",
     detail:
-      "Student Management System is designed to streamline educational administration while giving students easy access to learning materials and personal academic records. Super admins control features, admins manage students and sessions, and students track performance in a secure progressive web application.",
-    audience: "Education & Management · Coaching institutes",
+      "Vidyorbit is built by Canopux for coaching institutes teaching classes 9–12 and droppers preparing for JEE, NEET, CUET, and board exams. Every student can see their own attendance, results, and more.",
+    audience: "Coaching institutes · Classes 9–12 and droppers",
     features: [
-      "Dynamic landing content driven by super admin inputs",
-      "Full access control, grant admin-specific feature access",
-      "OTP-based registration for secure student signup",
-      "Session, attendance, and notice management",
-      "Cloudinary image storage and Google Drive class materials",
-      "Progressive Web App experience across devices",
+      "Students directory with Excel bulk import",
+      "One-click class attendance with a student calendar",
+      "Tests, ranks, and PDF report cards",
+      "Fee instalments, receipts, and dues export",
+      "Study material folders and targeted notices",
+      "Your own web address, logo, colors, and public website",
     ],
-    uniqueness:
-      "A full-fledged education management platform that combines dynamic content rendering, session management, secure OTP-based signups, and PWA capabilities, with Drive and Cloudinary integrated for day-to-day teaching workflows.",
     outcome:
-      "Institutes run onboarding, tracking, and communication from one connected system instead of fragmented tools.",
-    stack: [
-      "React",
-      "Vite",
-      "TypeScript",
-      "Material UI",
-      "Framer Motion",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "OAuth",
-      "Cloudinary",
-      "Google Drive",
-    ],
-    liveUrl: "https://sms.canopux.org/",
+      "You do it once, and your students see it immediately.",
+    liveUrl: "https://vidyorbit.canopux.org/",
     image:
       "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80",
     imageAlt: "Students collaborating with laptops in a study space",

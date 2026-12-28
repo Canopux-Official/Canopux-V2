@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata = buildMetadata({
   title: "Products, Ready-to-Deploy Digital Systems",
   description:
-    "Canopux products: Student Management System and Auto Check vehicle verification.",
+    "Canopux products: Vidyorbit student management system and Auto Check vehicle verification.",
   path: "/products",
   keywords: [
     "student management system",

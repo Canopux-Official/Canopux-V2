@@ -12,6 +12,7 @@ import { products } from "@/content/products";
 import { getAllPosts } from "@/content/blog";
 import { buildMetadata } from "@/lib/metadata";
 import { pillars, siteConfig } from "@/lib/site";
+import { VidyorbitLaunch } from "@/components/home/VidyorbitLaunch";
 
 export const metadata = buildMetadata({
   title: siteConfig.title,
@@ -76,6 +77,7 @@ export default function HomePage() {
         </MediaBleed>
       </section>
 
+      <VidyorbitLaunch />
       <PartnersMarquee />
 
       <section className="surface-light">
@@ -131,7 +133,7 @@ export default function HomePage() {
       <section className="relative bg-canopux-black">
         <MediaBleed
           label="ready-to-deploy products"
-          alt="Students collaborating, Student Management System"
+          alt="Students collaborating, Vidyorbit"
           src={featuredProduct.image}
           aspect="tall"
           overlay="heavy"
