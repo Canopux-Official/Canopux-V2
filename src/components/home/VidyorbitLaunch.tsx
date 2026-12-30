@@ -1,7 +1,8 @@
 
 import { Button } from "@/components/ui/Button";
 import { vidyorbit } from "@/content/vidyorbit";
-import { ScreenshotFrame } from "../vidyorbit/ScreenShotFrame";
+import { ScreenSlider } from "../vidyorbit/ScreenSlider";
+
 
 export function VidyorbitLaunch() {
     return (
@@ -22,7 +23,7 @@ export function VidyorbitLaunch() {
                     </Button>
                 </div>
                 <div className="mt-12 sm:mt-16">
-                    <ScreenshotFrame {...vidyorbit.screenshots[0]} />
+                    <ScreenSlider shots={vidyorbit.screenshots} />
                 </div>
                 <ul className="mt-10 grid border-t border-canopux-line sm:grid-cols-5">
                     {vidyorbit.features.map((feature) => (

@@ -6,10 +6,10 @@ export const vidyorbit = {
 
     /** Put files in public/vidyorbit/ and set the path, e.g. "/vidyorbit/dashboard.webp" */
     screenshots: [
-        { label: "Student Directory", src: "/vidyorbit/student-directory.jpg" },
-        { label: "Attendance", src: "/vidyorbit/attendance.jpg" },
-        { label: "Branding", src: "/vidyorbit/branding.jpg" },
-        { label: "Landing Page Management", src: "/vidyorbit/landing.jpg" },
+        { label: "Student Directory", src: "/vidyorbit/student-directory.png" },
+        { label: "Attendance", src: "/vidyorbit/attendance.png" },
+        { label: "Branding", src: "/vidyorbit/branding.png" },
+        { label: "Landing Page Management", src: "/vidyorbit/landing.png" },
     ],
 
     /** Paste a YouTube or Google Drive link into url. */
@@ -17,6 +17,11 @@ export const vidyorbit = {
         { title: "Student Directory", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1792390478/sms_canopux/student_directory.mp4" },
         { title: "Marking attendance", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1798471383/attendence_edited_zun39t.mp4" },
         { title: "Tests and results", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1792390484/sms_canopux/marks_exams.mp4" },
+        { title: "Session Manager", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1792390461/sms_canopux/session_manager.mp4" },
+        { title: "Notice Board", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1792390455/sms_canopux/notices_broadcast.mp4" },
+        { title: "Material Management", url: "https://res.cloudinary.com/dbsskv4bf/video/upload/v1792390439/sms_canopux/upload_materials.mp4" },
+
+
     ],
 
     features: [

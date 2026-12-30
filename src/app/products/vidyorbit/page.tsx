@@ -1,10 +1,12 @@
 
-import { VideoCard } from "@/components/vidyorbit/VideoCard";
+
 import { Button } from "@/components/ui/Button";
+import { ScreenShowcase } from "@/components/vidyorbit/ScreenShowCase";
+import { VideoShowcase } from "@/components/vidyorbit/VideoShowCase";
 import { vidyorbit } from "@/content/vidyorbit";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
-import { ScreenshotFrame } from "@/components/vidyorbit/ScreenShotFrame";
+import Image from "next/image";
 
 export const metadata = buildMetadata({
     title: "Vidyorbit, Student Management Software",
@@ -20,20 +22,31 @@ const section = "container-page border-t border-canopux-line py-16 sm:py-24";
 export default function VidyorbitPage() {
     return (
         <div className="bg-canopux-black">
-            <header className="container-page pb-16 pt-32 sm:pb-24 sm:pt-44">
-                <p className="eyebrow">Vidyorbit by Canopux</p>
-                <h1 className="display-title mt-5 max-w-4xl">Run your coaching institute from one register.</h1>
-                <p className="section-lead">
-                    Built for coaching institutes teaching classes 9–12 and droppers
-                    preparing for JEE, NEET, CUET, and board exams. Attendance, marks,
-                    fees, notices, and study material stay in one place, and every student
-                    can see their own.
-                </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Button href={vidyorbit.url} external>Visit Vidyorbit ↗</Button>
-                    <Button href={siteConfig.whatsappUrl} external variant="secondary">Talk to us</Button>
+            <header className="relative isolate overflow-hidden">
+                <Image
+                    src="/vidyorbit/symbol.png"
+                    alt=""
+                    aria-hidden
+                    width={298}
+                    height={256}
+                    priority
+                    className="pointer-events-none absolute -right-12 top-20 -z-10 w-56 animate-float opacity-[0.07] motion-reduce:animate-none sm:-right-16 sm:top-24 sm:w-[26rem] sm:opacity-10 lg:right-0 lg:w-[34rem]"
+                />
+                <div className="container-page pb-16 pt-32 sm:pb-24 sm:pt-44">
+                    <Image src="/vidyorbit/logo.png" alt="Vidyorbit" width={1461} height={256} priority className="h-auto w-44 sm:w-56" />
+                    <h1 className="display-title mt-5 max-w-4xl">Run your coaching institute from one register.</h1>
+                    <p className="section-lead">
+                        Built for coaching institutes teaching classes 9–12 and droppers
+                        preparing for JEE, NEET, CUET, and board exams. Attendance, marks,
+                        fees, notices, and study material stay in one place, and every student
+                        can see their own.
+                    </p>
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <Button href={vidyorbit.url} external>Visit Vidyorbit ↗</Button>
+                        <Button href={siteConfig.whatsappUrl} external variant="secondary">Talk to us</Button>
+                    </div>
+                    <p className="eyebrow mt-8">Launch date: {vidyorbit.launchDate || "To be announced"}</p>
                 </div>
-                <p className="eyebrow mt-8">Launch date: {vidyorbit.launchDate || "To be announced"}</p>
             </header>
 
             <section className={section}>
@@ -50,20 +63,14 @@ export default function VidyorbitPage() {
 
             <section className={section}>
                 <h2 className={heading}>Inside the product</h2>
-                <div className="mt-10 grid gap-8 md:grid-cols-2">
-                    {vidyorbit.screenshots.map((shot) => (
-                        <ScreenshotFrame key={shot.label} {...shot} />
-                    ))}
-                </div>
+
+                <ScreenShowcase shots={vidyorbit.screenshots} />
+
             </section>
 
             <section className={section}>
                 <h2 className={heading}>See it working</h2>
-                <div className="mt-10 grid gap-8 md:grid-cols-3">
-                    {vidyorbit.videos.map((video) => (
-                        <VideoCard key={video.title} {...video} />
-                    ))}
-                </div>
+                <VideoShowcase videos={vidyorbit.videos} />
             </section>
 
             <section className={section}>

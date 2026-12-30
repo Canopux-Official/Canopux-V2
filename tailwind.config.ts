@@ -40,10 +40,15 @@ const config: Config = {
           "0%": { transform: "scale(1)" },
           "100%": { transform: "scale(1.08)" },
         },
+        float: {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-18px) rotate(3deg)" },
+        },
       },
       animation: {
         "fade-rise": "fade-rise 0.9s ease-out both",
         "ken-burns": "ken-burns 28s ease-out forwards",
+        float: "float 10s ease-in-out infinite",
       },
     },
   },
