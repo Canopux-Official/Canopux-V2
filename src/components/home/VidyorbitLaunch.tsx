@@ -14,7 +14,7 @@ export function VidyorbitLaunch() {
                 </h2>
                 <p className="section-lead">
                     Student management software for coaching institutes teaching classes
-                    9–12 and droppers preparing for JEE, NEET, CUET, and board exams.
+                    9–12 and droppers preparing for JEE, NEET, CUET, board exams and competitive exams.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button href="/products/vidyorbit">Explore Vidyorbit →</Button>

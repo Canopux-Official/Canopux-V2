@@ -37,7 +37,7 @@ export default function VidyorbitPage() {
                     <h1 className="display-title mt-5 max-w-4xl">Run your coaching institute from one register.</h1>
                     <p className="section-lead">
                         Built for coaching institutes teaching classes 9–12 and droppers
-                        preparing for JEE, NEET, CUET, and board exams. Attendance, marks,
+                        preparing for JEE, NEET, CUET, board exams and competitive exams. Attendance, marks,
                         fees, notices, and study material stay in one place, and every student
                         can see their own.
                     </p>
@@ -50,7 +50,11 @@ export default function VidyorbitPage() {
             </header>
 
             <section className={section}>
+                <p className="eyebrow mb-4">21+ modules</p>
                 <h2 className={heading}>You do it once. Your students see it immediately.</h2>
+                <p className="section-lead">
+                    Here are some of the highlights. Vidyorbit includes 21+ modules to run your institute.
+                </p>
                 <dl className="mt-10">
                     {vidyorbit.features.map((feature) => (
                         <div key={feature.title} className="grid gap-2 border-t border-canopux-line py-6 md:grid-cols-[1fr_2fr] md:gap-10">

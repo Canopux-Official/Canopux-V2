@@ -50,6 +50,14 @@ export function ScreenShowcase({ shots }: { shots: Shot[] }) {
                         <span className="mt-1 block font-display text-sm font-semibold sm:text-base">{item.label}</span>
                     </button>
                 ))}
+                <a
+                    href="https://vidyorbit.canopux.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="eyebrow mt-4 block py-3 hover:text-white"
+                >
+                    + Many more screens inside Vidyorbit ↗
+                </a>
             </div>
         </div>
     );
